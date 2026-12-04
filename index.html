@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f6f5ee">
-  <meta name="description" content="Play browser games and explore indie projects by video game producer Alkhan Aktemirov.">
+  <meta name="description" content="Play XO POP!, a colorful browser tic-tac-toe game by Alkhan Aktemirov.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Alkhan Aktemirov · Game Portfolio">
-  <meta property="og:description" content="Play browser games and explore my indie projects.">
+  <meta property="og:description" content="Play XO POP! against a friend or the computer in your browser.">
   <title>Alkhan Aktemirov · Game Portfolio</title>
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/site.css">
@@ -22,7 +22,7 @@
         <span data-copy="name">Alkhan Aktemirov</span>
       </a>
       <nav class="navigation" aria-label="Main navigation" data-label="navigation">
-        <a href="#games" data-copy="navGames">Games</a>
+        <a href="#games" data-copy="navGames">Game</a>
         <a href="#about" data-copy="navAbout">About</a>
         <button id="language" class="language" type="button" aria-label="Switch to Russian" lang="ru" hidden>RU</button>
       </nav>
@@ -33,8 +33,8 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-copy">
         <h1 id="hero-title" data-copy="heroTitle">I make games<span>.</span></h1>
-        <p data-copy="heroLead">I’m Alkhan, a video game producer and indie developer. Here you can play my browser games and see the other projects I’ve worked on.</p>
-        <a class="button primary" href="#games"><span data-copy="explore">Explore my games</span><span aria-hidden="true">↘</span></a>
+        <p data-copy="heroLead">I’m Alkhan, a video game producer and indie developer. XO POP! is my take on tic-tac-toe.</p>
+        <a class="button primary" href="games/xo-pop.html" data-label="playXo" aria-label="Play XO POP!"><span data-copy="explore">Play XO POP!</span><span aria-hidden="true">↗</span></a>
       </div>
 
       <a class="hero-art" href="games/xo-pop.html" aria-label="Play XO POP!" data-label="playXo">
@@ -54,37 +54,16 @@
 
     <section class="games" id="games" aria-labelledby="games-title">
       <div class="section-title">
-        <h2 id="games-title" data-copy="gamesTitle">Selected games<span>.</span></h2>
+        <h2 id="games-title">XO POP<span>!</span></h2>
         <span class="section-rule" aria-hidden="true"></span>
       </div>
-      <div class="game-grid">
-        <article class="game-card">
-          <a class="game-image image-salt" href="games/salt-vector.html" tabindex="-1" aria-hidden="true"><img src="assets/salt-vector.webp" alt="" width="1120" height="630" loading="lazy"></a>
-          <div class="game-info">
-            <p class="game-meta" data-copy="saltMeta">Browser · Arcade racing</p>
-            <h3>Salt Vector</h3>
-            <p class="game-desc" data-copy="saltDesc">Pilot a hovercraft across procedurally generated salt flats. Hit boost gates, dodge obstacles, and beat your best time.</p>
-            <a class="game-link" href="games/salt-vector.html" aria-label="Play Salt Vector" data-label="playSalt"><span data-copy="play">Play in browser</span><span aria-hidden="true">↗</span></a>
-          </div>
-        </article>
-        <article class="game-card">
-          <a class="game-image image-xo" href="games/xo-pop.html" tabindex="-1" aria-hidden="true"><img src="assets/xo-pop.webp" alt="" width="1024" height="576" loading="lazy"></a>
-          <div class="game-info">
-            <p class="game-meta" data-copy="xoMeta">Browser · Tic-tac-toe</p>
-            <h3>XO POP!</h3>
-            <p class="game-desc" data-copy="xoDesc">A bright, animated take on tic-tac-toe. Play against the computer at three difficulty levels or share a screen with a friend.</p>
-            <a class="game-link" href="games/xo-pop.html" aria-label="Play XO POP!" data-label="playXo"><span data-copy="play">Play in browser</span><span aria-hidden="true">↗</span></a>
-          </div>
-        </article>
-        <article class="game-card">
-          <a class="game-image image-geo" href="https://warkhan95.itch.io/geocoliseum" tabindex="-1" aria-hidden="true"><span>GeoColiseum</span></a>
-          <div class="game-info">
-            <p class="game-meta" data-copy="geoMeta">Download · Action strategy</p>
-            <h3>GeoColiseum</h3>
-            <p class="game-desc" data-copy="geoDesc">Fight from the cockpit of a combat mech, capture territory, and build an army. Co-created with Zelimkhan Yangulbaev.</p>
-            <a class="game-link" href="https://warkhan95.itch.io/geocoliseum" aria-label="View GeoColiseum on itch.io" data-label="viewGeo"><span data-copy="itchGame">View on itch.io</span><span aria-hidden="true">↗</span></a>
-          </div>
-        </article>
+      <div class="game-card">
+        <a class="game-image" href="games/xo-pop.html" tabindex="-1" aria-hidden="true"><img src="assets/xo-pop.webp" alt="" width="1024" height="576" loading="lazy"></a>
+        <div class="game-info">
+          <p class="game-meta" data-copy="xoMeta">Browser · Tic-tac-toe</p>
+          <p class="game-desc" data-copy="xoDesc">A bright, animated take on tic-tac-toe. Play against the computer at three difficulty levels or share a screen with a friend.</p>
+          <a class="game-link" href="games/xo-pop.html" aria-label="Play XO POP!" data-label="playXo"><span data-copy="play">Play in browser</span><span aria-hidden="true">↗</span></a>
+        </div>
       </div>
     </section>
 

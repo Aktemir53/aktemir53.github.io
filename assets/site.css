@@ -75,23 +75,14 @@ h1 span, h2 span { color: var(--green); }
 .section-title { justify-content: space-between; gap: 26px; padding-bottom: 22px; }
 h2 { font-size: clamp(38px, 5vw, 64px); line-height: 1; letter-spacing: -.075em; }
 .section-rule { display: block; height: 1px; flex: 1; background: var(--line); }
-.game-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
-.game-card { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); }
-.game-image { display: block; overflow: hidden; width: 100%; aspect-ratio: 1.63; border-bottom: 1px solid var(--line); }
-.image-salt { background: #63417a; }
-.image-xo { background: #ba3f83; }
-.image-geo { position: relative; display: grid; place-items: center; isolation: isolate; background: radial-gradient(ellipse at 60% 65%, #625430, #34372d 55%, #20241e); }
-.image-geo span { padding: 5px 9px; color: #e8dfbc; font-size: clamp(24px, 3vw, 46px); font-weight: 800; letter-spacing: -.075em; }
-.image-geo::before { content: ''; position: absolute; z-index: -1; inset: 14% 26%; border: 1px solid #d5bd7280; border-radius: 50%; box-shadow: 0 0 0 12px #d5bd721c, 0 0 0 24px #d5bd7213; }
-.image-geo::after { content: ''; position: absolute; inset: 0; background: url('https://img.itch.zone/aW1nLzEzNjgzMzMyLmpwZw%3D%3D/original/yb3mQv.jpg') center / cover no-repeat; transition: transform .3s ease; }
-.image-geo:hover::after { transform: scale(1.045); }
+.game-card { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); }
+.game-image { display: block; overflow: hidden; width: 100%; aspect-ratio: 16 / 9; border-right: 1px solid var(--line); background: #201733; }
 .game-image img { width: 100%; height: 100%; object-fit: cover; transition: transform .3s ease; }
 .game-image:hover img { transform: scale(1.045); }
-.game-info { display: flex; flex-direction: column; align-items: start; flex: 1; padding: 22px; }
+.game-info { display: flex; flex-direction: column; align-items: start; justify-content: center; padding: clamp(20px, 4vw, 48px); }
 .game-meta { color: var(--green); font-size: 12px; font-weight: 800; letter-spacing: .03em; }
-.game-info h3 { margin-top: 8px; font-size: clamp(24px, 2.7vw, 38px); line-height: 1; letter-spacing: -.065em; }
-.game-desc { margin-block: 12px 19px; color: var(--muted); font-size: 15px; line-height: 1.48; }
-.game-link { justify-content: space-between; width: 100%; min-height: 44px; margin-top: auto; padding-top: 8px; border-top: 1px solid var(--line); gap: 9px; font-size: 14px; font-weight: 800; }
+.game-desc { margin-block: 12px 19px; color: var(--muted); font-size: clamp(16px, 1.65vw, 21px); line-height: 1.48; }
+.game-link { justify-content: space-between; width: 100%; min-height: 44px; padding-top: 8px; border-top: 1px solid var(--line); gap: 9px; font-size: 14px; font-weight: 800; }
 .game-link span[aria-hidden] { font-size: 18px; }
 .game-link:hover { color: var(--green); }
 .game-link:hover span:first-child { text-decoration: underline; text-underline-offset: 4px; }
@@ -107,7 +98,6 @@ h2 { font-size: clamp(38px, 5vw, 64px); line-height: 1; letter-spacing: -.075em;
 @media (max-width: 1020px) {
   .wrap { width: min(100% - 56px, 1192px); }
   .hero { gap: 32px; }
-  .game-info { padding: 17px; }
 }
 
 @media (max-width: 710px) {
@@ -117,7 +107,8 @@ h2 { font-size: clamp(38px, 5vw, 64px); line-height: 1; letter-spacing: -.075em;
   h1 { font-size: clamp(59px, 12vw, 87px); }
   .hero-copy p { margin-block: 19px 23px; }
   .hero-art { max-width: 560px; }
-  .game-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
+  .game-card { grid-template-columns: 1fr; }
+  .game-image { border-right: 0; border-bottom: 1px solid var(--line); }
   .about { align-items: start; flex-direction: column; margin-top: 50px; }
 }
 
@@ -127,8 +118,6 @@ h2 { font-size: clamp(38px, 5vw, 64px); line-height: 1; letter-spacing: -.075em;
   .navigation { gap: 11px; font-size: 12px; }
   .language { min-width: 35px; min-height: 33px; padding-inline: 5px; }
   .top-inner { gap: 7px; }
-  .game-grid { grid-template-columns: 1fr; }
-  .game-info { padding: 20px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
