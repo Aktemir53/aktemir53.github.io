@@ -75,15 +75,20 @@ h1 span, h2 span { color: var(--green); }
 .section-title { justify-content: space-between; gap: 26px; padding-bottom: 22px; }
 h2 { font-size: clamp(38px, 5vw, 64px); line-height: 1; letter-spacing: -.075em; }
 .section-rule { display: block; height: 1px; flex: 1; background: var(--line); }
-.game-card { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); }
-.game-image { display: block; overflow: hidden; width: 100%; aspect-ratio: 16 / 9; border-right: 1px solid var(--line); background: #201733; }
+.game-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(18px, 2.4vw, 32px); }
+.game-card { position: relative; scroll-margin-top: 24px; display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); }
+.game-image { display: block; overflow: hidden; width: 100%; aspect-ratio: 16 / 9; border-bottom: 1px solid var(--line); background: #201733; }
 .game-image img { width: 100%; height: 100%; object-fit: cover; transition: transform .3s ease; }
-.game-image:hover img { transform: scale(1.045); }
-.game-info { display: flex; flex-direction: column; align-items: start; justify-content: center; padding: clamp(20px, 4vw, 48px); }
-.game-meta { color: var(--green); font-size: 12px; font-weight: 800; letter-spacing: .03em; }
-.game-desc { margin-block: 12px 19px; color: var(--muted); font-size: clamp(16px, 1.65vw, 21px); line-height: 1.48; }
-.game-link { justify-content: space-between; width: 100%; min-height: 44px; padding-top: 8px; border-top: 1px solid var(--line); gap: 9px; font-size: 14px; font-weight: 800; }
-.game-link span[aria-hidden] { font-size: 18px; }
+.game-card:is(:hover, :focus-within) img { transform: scale(1.045); }
+.game-info { display: flex; flex-direction: column; flex: 1; align-items: start; padding: clamp(20px, 2.5vw, 32px); padding-bottom: 16px; }
+.game-info h3 { margin-top: 8px; font-size: clamp(30px, 3vw, 40px); line-height: 1.12; letter-spacing: -.055em; }
+.game-meta { color: var(--green); font-size: 14px; font-weight: 800; letter-spacing: .03em; }
+.game-desc { margin-block: 12px 19px; color: var(--muted); font-size: clamp(16px, 1.45vw, 19px); line-height: 1.48; }
+.game-link { margin-top: auto; justify-content: space-between; width: 100%; min-height: 44px; padding-top: 8px; border-top: 1px solid var(--line); gap: 9px; font-size: 14px; font-weight: 800; }
+.game-link svg { color: var(--green); }
+.game-link::after { content: ''; position: absolute; inset: 0; }
+.game-card:focus-within { outline: 3px solid var(--green); outline-offset: 4px; }
+.game-link:focus-visible { outline: none; }
 .game-link:hover { color: var(--green); }
 .game-link:hover span:first-child { text-decoration: underline; text-underline-offset: 4px; }
 
@@ -107,8 +112,7 @@ h2 { font-size: clamp(38px, 5vw, 64px); line-height: 1; letter-spacing: -.075em;
   h1 { font-size: clamp(59px, 12vw, 87px); }
   .hero-copy p { margin-block: 19px 23px; }
   .hero-art { max-width: 560px; }
-  .game-card { grid-template-columns: 1fr; }
-  .game-image { border-right: 0; border-bottom: 1px solid var(--line); }
+  .game-grid { grid-template-columns: 1fr; }
   .about { align-items: start; flex-direction: column; margin-top: 50px; }
 }
 

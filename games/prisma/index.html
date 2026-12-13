@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0c0d20">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title data-ru="Prisma · Сортировка цветов">Prisma · Water Sort</title>
+  <meta name="description" content="Play Prisma, a water sort puzzle. Pour layers between tubes until each color has its own tube.">
+  <link rel="canonical" href="https://aktemir53.github.io/games/prisma/">
+  <meta property="og:image" content="https://aktemir53.github.io/assets/prisma.webp">
+  <meta property="og:title" content="Prisma · Water Sort">
+  <meta property="og:description" content="Six colors and two empty tubes. How many pours will it take to sort them all?">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="preload" href="manrope.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="game.js"></script>
+</head>
+<body>
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+    <defs>
+      <symbol id="grid" viewBox="0 0 24 24">
+        <rect x="3" y="3" width="7" height="7" rx="2.1"/><rect x="14" y="3" width="7" height="7" rx="2.1"/>
+        <rect x="3" y="14" width="7" height="7" rx="2.1"/><rect x="14" y="14" width="7" height="7" rx="2.1"/>
+      </symbol>
+      <symbol id="sound" viewBox="0 0 24 24">
+        <path d="M3.3 8.6h3L11 4.7q1.25-1.04 1.25.65v13.3q0 1.69-1.25.65l-4.7-3.9h-3q-1 0-1-1V9.6q0-1 1-1Z"/>
+        <path d="M16.2 8.7a5 5 0 0 1 0 6.6M19.2 5.9a9.25 9.25 0 0 1 0 12.2"/>
+      </symbol>
+      <symbol id="muted" viewBox="0 0 24 24">
+        <path d="M3.3 8.6h3L11 4.7q1.25-1.04 1.25.65v13.3q0 1.69-1.25.65l-4.7-3.9h-3q-1 0-1-1V9.6q0-1 1-1Z"/>
+        <path d="m16.5 9.5 5 5m0-5-5 5"/>
+      </symbol>
+      <symbol id="back" viewBox="0 0 24 24">
+        <path d="M8.2 4.8 3.1 10l5.1 5.2M3.9 10h10.2c4.2 0 6.6 2.2 6.6 5.9 0 2.3-1.1 4.2-3.2 5.1"/>
+      </symbol>
+      <symbol id="reset" viewBox="0 0 24 24"><path d="M4.6 8a8.6 8.6 0 1 1-.7 6M4 3.1v5.5h5.5"/></symbol>
+      <symbol id="bulb" viewBox="0 0 24 24">
+        <path d="M9.6 18h4.8m-4 3h3.2m-4.5-6c-.3-2-2.8-2.9-2.8-6.1a5.7 5.7 0 1 1 11.4 0c0 3.2-2.5 4.1-2.8 6.1Z" fill="currentColor" fill-opacity=".09"/>
+        <path d="M2.2 9h1.1M4 2.8l1 1M20 2.8l-1 1m1.7 5.2h1.1"/>
+      </symbol>
+      <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+      <symbol id="shuffle" viewBox="0 0 24 24"><path d="M3 6h2c5 0 8 12 13 12h3m-3-3 3 3-3 3M3 18h2c2 0 3.3-1.5 4.6-3.3m4.7-5.3C15.7 7.3 16.8 6 19 6h2m-3-3 3 3-3 3"/></symbol>
+      <symbol id="tick" viewBox="0 0 24 24"><path d="m4 12 5 5 11-11"/></symbol>
+    </defs>
+  </svg>
+  <div id="game">
+    <canvas id="sky" aria-hidden="true"></canvas>
+    <main>
+      <header>
+        <button id="menu" class="disc small" aria-label="Select level" data-ru-label="Выбор уровня"><svg><use href="#grid"/></svg></button>
+        <div class="title">
+          <h1 id="level">Level 1</h1>
+          <div id="moves">0 moves</div>
+        </div>
+        <button id="volume" class="disc small" aria-label="Mute sound"><svg><use href="#sound"/></svg></button>
+      </header>
+      <div id="board" role="group" aria-label="Puzzle board" data-ru-label="Игровое поле"></div>
+      <div id="notice" role="status" aria-live="polite"></div>
+      <nav aria-label="Game controls" data-ru-label="Управление">
+        <button id="undo"><span class="disc"><svg><use href="#back"/></svg></span><span data-ru="Отменить">Undo</span></button>
+        <button id="restart"><span class="disc"><svg><use href="#reset"/></svg></span><span data-ru="Заново">Restart</span></button>
+        <button id="hint"><span class="disc"><svg><use href="#bulb"/></svg></span><span data-ru="Подсказка">Hint</span></button>
+      </nav>
+    </main>
+    <canvas id="liquids" aria-hidden="true"></canvas>
+  </div>
+  <dialog id="levels" aria-labelledby="menu-title">
+    <div class="sheet">
+      <div class="line"><h2 id="menu-title" data-ru="Уровни">Levels</h2><button class="disc small" id="dismiss" aria-label="Close" data-ru-label="Закрыть"><svg><use href="#close"/></svg></button></div>
+      <div id="choices"></div>
+      <div class="pager"><button id="previous" data-ru="Назад">Back</button><button id="more" data-ru="Дальше">Next</button></div>
+      <button id="mix" class="action"><svg><use href="#shuffle"/></svg><span data-ru="Новая раскладка">New layout</span></button>
+      <a class="all-games" href="/#games" data-ru="Все игры">All games</a>
+    </div>
+  </dialog>
+  <dialog id="win" aria-labelledby="win-title">
+    <div class="sheet">
+      <div class="medal"><svg><use href="#tick"/></svg></div>
+      <h2 id="win-title" data-ru="Уровень пройден!">Level complete!</h2>
+      <div id="result"></div>
+      <button id="next" class="action" data-ru="Следующий уровень">Next level</button>
+      <button id="replay" data-ru="Сыграть ещё раз">Play again</button>
+    </div>
+  </dialog>
+</body>
+</html>
