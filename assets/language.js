@@ -1,66 +1,51 @@
-const button = document.querySelector('#language');
-const copy = [...document.querySelectorAll('[data-copy]')];
-const labels = [...document.querySelectorAll('[data-label]')];
-const EnglishCopy = copy.map((element) => element.innerHTML);
-const EnglishLabels = labels.map((element) => element.getAttribute('aria-label'));
-const EnglishTitle = document.title;
-const RussianCopy = {
-  skip: 'Перейти к содержанию',
-  name: 'Алхан Актемиров',
-  navGames: 'Игры',
-  navAbout: 'Обо мне',
-  heroTitle: 'Я делаю игры<span>.</span>',
-  heroLead: 'Я Алхан, продюсер видеоигр и инди-разработчик. В мои игры можно играть прямо здесь, с телефона или компьютера.',
-  explore: 'Выбрать игру',
-  gamesTitle: 'Игры<span>.</span>',
-  prismaMeta: 'Браузер · Сортировка цветов',
-  prismaDesc: 'На старте шесть цветов и две пустые колбы. За сколько ходов ты сможешь собрать каждый цвет в отдельной колбе?',
-  xoMeta: 'Браузер · Крестики-нолики',
-  xoDesc: 'Яркие крестики-нолики с анимациями. Играй против компьютера на трёх уровнях сложности или вдвоём на одном экране.',
-  play: 'Играть в браузере',
-  aboutTitle: 'Обо мне<span>.</span>',
-  aboutText: 'Я работаю продюсером видеоигр и в свободное время делаю небольшие игры. Люблю аркадные механики и довожу до ума то, как игра откликается на каждое действие.',
-  backToTop: 'Наверх',
-};
-const RussianLabels = {
-  navigation: 'Основная навигация',
-  playXo: 'Играть в XO POP!',
-  playPrisma: 'Играть в Prisma',
-};
+(() => {
+  const language = document.getElementById('language');
+  const menu = document.getElementById('menu-toggle');
+  const nav = document.getElementById('navigation');
+  const mobile = window.matchMedia('(max-width: 760px)');
+  const copy = [...document.querySelectorAll('[data-ru]')].map(node => [node, node.textContent]);
+  const labels = [...document.querySelectorAll('[data-ru-label]')].map(node => [node, node.getAttribute('aria-label')]);
+  const buttons = language.querySelectorAll('button');
 
-function render(language) {
-  const isRussian = language === 'ru';
-  document.documentElement.lang = language;
-  document.title = isRussian ? 'Алхан Актемиров · Портфолио игр' : EnglishTitle;
-  copy.forEach((element, index) => {
-    element.innerHTML = isRussian ? RussianCopy[element.dataset.copy] : EnglishCopy[index];
-  });
-  labels.forEach((element, index) => {
-    element.setAttribute('aria-label', isRussian ? RussianLabels[element.dataset.label] : EnglishLabels[index]);
-  });
-  document.querySelectorAll('a[data-localize]').forEach((link) => {
-    link.search = '?lang=' + language;
-  });
-  button.textContent = isRussian ? 'EN' : 'RU';
-  button.lang = isRussian ? 'en' : 'ru';
-  button.setAttribute('aria-label', isRussian ? 'Switch to English' : 'Переключить на русский');
-}
-
-let initialLanguage = 'en';
-try {
-  if (localStorage.getItem('portfolio-language') === 'ru') initialLanguage = 'ru';
-} catch {
-  // Language switching also works in contexts that block storage.
-}
-
-render(initialLanguage);
-button.hidden = false;
-button.addEventListener('click', () => {
-  const language = document.documentElement.lang === 'en' ? 'ru' : 'en';
-  render(language);
-  try {
-    localStorage.setItem('portfolio-language', language);
-  } catch {
-    // Keep the choice for the current page.
+  function render(lang) {
+    document.documentElement.lang = lang;
+    for (const [node, en] of copy) node.textContent = lang === 'ru' ? node.dataset.ru : en;
+    for (const [node, en] of labels) node.setAttribute('aria-label', lang === 'ru' ? node.dataset.ruLabel : en);
+    buttons.forEach(button => button.setAttribute('aria-pressed', String(lang === button.lang)));
+    document.querySelectorAll('a[data-localize]').forEach(link => {
+      link.search = '?lang=' + lang;
+    });
   }
-});
+
+  let lang = 'en';
+  try {
+    if (localStorage.getItem('portfolio-language') === 'ru') lang = 'ru';
+  } catch { /* The site also works with storage disabled. */ }
+  render(lang);
+  language.hidden = false;
+  buttons.forEach(button => button.addEventListener('click', () => {
+    render(button.lang);
+    try { localStorage.setItem('portfolio-language', button.lang); } catch { /* Session only. */ }
+  }));
+
+  function setMenu(open) {
+    menu.hidden = !mobile.matches;
+    menu.setAttribute('aria-expanded', String(open));
+    nav.hidden = mobile.matches && !open;
+  }
+  setMenu(false);
+  mobile.addEventListener('change', () => setMenu(false));
+  menu.addEventListener('click', () => setMenu(nav.hidden));
+  document.addEventListener('click', event => {
+    if (!nav.hidden && mobile.matches && !menu.contains(event.target)) setMenu(false);
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && mobile.matches && !nav.hidden) {
+      setMenu(false);
+      menu.focus();
+    }
+  });
+  document.addEventListener('focusin', event => {
+    if (!nav.hidden && mobile.matches && !menu.contains(event.target) && !nav.contains(event.target)) setMenu(false);
+  });
+})();
